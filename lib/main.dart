@@ -20,10 +20,17 @@ class NoteScreen extends StatefulWidget {
 
 class _NoteScreenState extends State<NoteScreen> {
   bool highlighted = false;
+  final controller = TextEditingController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    const field = TracedField();
+    final field = TracedField(controller: controller);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Meeting notes')),
@@ -49,7 +56,9 @@ class _NoteScreenState extends State<NoteScreen> {
 }
 
 class TracedField extends StatefulWidget {
-  const TracedField({super.key});
+  const TracedField({super.key, required this.controller});
+  final TextEditingController controller;
+
   @override
   State<TracedField> createState() => _TracedFieldState();
 }
@@ -68,7 +77,8 @@ class _TracedFieldState extends State<TracedField> {
   }
 
   @override
-  Widget build(BuildContext context) => const TextField(
-        decoration: InputDecoration(hintText: 'Type your meeting notes'),
+  Widget build(BuildContext context) => TextField(
+        controller: widget.controller,
+        decoration: const InputDecoration(hintText: 'Type your meeting notes'),
       );
 }
