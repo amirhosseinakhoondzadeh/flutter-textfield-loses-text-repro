@@ -6,7 +6,10 @@ class App extends StatelessWidget {
   const App({super.key});
   @override
   Widget build(BuildContext context) =>
-      const MaterialApp(debugShowCheckedModeBanner: false, home: NoteScreen());
+      const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: NoteScreen(),
+      );
 }
 
 class NoteScreen extends StatefulWidget {
@@ -20,9 +23,7 @@ class _NoteScreenState extends State<NoteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const field = TextField(
-      decoration: InputDecoration(hintText: 'Type your meeting notes'),
-    );
+    const field = TracedField();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Meeting notes')),
@@ -45,4 +46,29 @@ class _NoteScreenState extends State<NoteScreen> {
       ),
     );
   }
+}
+
+class TracedField extends StatefulWidget {
+  const TracedField({super.key});
+  @override
+  State<TracedField> createState() => _TracedFieldState();
+}
+
+class _TracedFieldState extends State<TracedField> {
+  @override
+  void initState() {
+    super.initState();
+    debugPrint('FIELD CREATED, memory empty');
+  }
+
+  @override
+  void dispose() {
+    debugPrint('FIELD DESTROYED, your text died here');
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const TextField(
+        decoration: InputDecoration(hintText: 'Type your meeting notes'),
+      );
 }
