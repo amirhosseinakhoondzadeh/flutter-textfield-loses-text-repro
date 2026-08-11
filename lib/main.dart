@@ -17,27 +17,35 @@ class NoteScreen extends StatefulWidget {
 
 class _NoteScreenState extends State<NoteScreen> {
   bool highlighted = false;
+  final controller = TextEditingController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    const field = TextField(
-      decoration: InputDecoration(hintText: 'Type your meeting notes'),
+    final field = TextField(
+      controller: controller,
+      decoration: const InputDecoration(hintText: 'Type your meeting notes'),
     );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Meeting notes')),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: highlighted
-            ? Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.amber.shade100,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: field,
-              )
-            : field,
+        // Same widget structure in both states so the TextField's element (and
+        // its focus) survives the toggle; only the decoration changes.
+        child: Container(
+          padding: highlighted ? const EdgeInsets.all(12) : EdgeInsets.zero,
+          decoration: BoxDecoration(
+            color: highlighted ? Colors.amber.shade100 : null,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: field,
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(() => highlighted = !highlighted),
