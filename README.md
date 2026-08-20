@@ -73,4 +73,4 @@ forks from the bug commit and carries an AI agent's two-part patch:
 the same controller hoist, plus keeping the Container in both branches
 so the tree never changes shape.
 
-The walkthrough video is on the essential semicolon YouTube channel.
+The walkthrough video: https://youtu.be/cBz6slCAVTY
